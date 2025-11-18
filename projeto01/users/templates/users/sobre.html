@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Sobre o Projeto</h2>
+<p>Este é um site Django criado para demonstrar conceitos fundamentais do framework.</p>
+<h3>Equipe:</h3>
+<ul>
+    {% for membro in equipe %}
+        <li>{{ membro }}</li>
+    {% endfor %}
+</ul>
+<nav>
+    <a href="{% url 'home' %}">Início</a> |
+    <a href="{% url 'sobre' %}">Sobre</a> |
+    <a href="{% url 'contato' %}">Contato</a>
+</nav>
+{% endblock %}
