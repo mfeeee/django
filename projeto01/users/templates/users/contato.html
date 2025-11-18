@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Contato</h2>
+<form method="post">
+    {% csrf_token %}
+    <label for="mensagem">Mensagem:</label><br>
+    <textarea name="mensagem" id="mensagem" rows="4" cols="40"></textarea><br>
+    <button type="submit">Enviar</button>
+</form>
+{% if enviado %}
+    <p><strong>Mensagem enviada com sucesso!</strong></p>
+{% endif %}
+<nav>
+    <a href="{% url 'home' %}">Início</a> |
+    <a href="{% url 'sobre' %}">Sobre</a> |
+    <a href="{% url 'contato' %}">Contato</a>
+</nav>
+{% endblock %}
