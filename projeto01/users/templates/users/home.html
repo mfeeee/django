@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Página Inicial</h2>
+<ul>
+    {% for nome in nomes %}
+        <li>{{ nome }}</li>
+    {% endfor %}
+</ul>
+<nav>
+    <a href="{% url 'home' %}">Início</a> |
+    <a href="{% url 'sobre' %}">Sobre</a> |
+    <a href="{% url 'contato' %}">Contato</a>
+</nav>
+{% endblock %}
